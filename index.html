@@ -1,0 +1,98 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>CSV Analyser</title>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/PapaParse/5.4.1/papaparse.min.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/Chart.js/4.4.1/chart.umd.min.js"></script>
+<link href="https://fonts.googleapis.com/css2?family=DM+Mono:wght@400;500&family=Playfair+Display:wght@600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<header>
+  <h1>CSV Analyser</h1>
+  <span>drag · explore · understand</span>
+</header>
+
+<main>
+  <!-- DROP ZONE -->
+  <div id="dropzone">
+    <div class="drop-icon">⬡</div>
+    <p><strong>Drop your CSV file here</strong></p>
+    <p style="margin-top:6px; font-size:12px;">or <button class="btn-link" onclick="document.getElementById('fileInput').click()">browse to upload</button></p>
+    <p style="margin-top:10px; font-size:11px; color: #555;">Supports .csv — processed entirely in your browser</p>
+  </div>
+  <input type="file" id="fileInput" accept=".csv">
+
+  <!-- DASHBOARD -->
+  <div id="dashboard">
+
+    <div class="file-bar">
+      <div>
+        <span class="fname" id="fileName"></span>
+        <span class="fmeta" id="fileMeta"></span>
+      </div>
+      <button class="btn-reset" onclick="resetApp()">✕ Reset</button>
+    </div>
+
+    <!-- OVERVIEW STATS -->
+    <div class="stats-grid">
+      <div class="stat-card"><div class="label">Rows</div><div class="value" id="statRows">—</div></div>
+      <div class="stat-card"><div class="label">Columns</div><div class="value" id="statCols">—</div></div>
+      <div class="stat-card"><div class="label">Numeric cols</div><div class="value" id="statNum">—</div></div>
+      <div class="stat-card"><div class="label">Text cols</div><div class="value" id="statStr">—</div></div>
+    </div>
+
+    <!-- COLUMN TYPE PILLS -->
+    <div class="col-pills" id="colPills"></div>
+
+    <!-- CHARTS + NUMERIC STATS -->
+    <div class="two-col">
+      <div class="panel">
+        <div class="panel-head">
+          <span>Chart — <span id="chartColName">select a numeric column</span></span>
+          <div class="chart-toggle">
+            <button id="btnBar" class="active" onclick="switchChart('bar')">Bar</button>
+            <button id="btnLine" onclick="switchChart('line')">Line</button>
+          </div>
+        </div>
+        <div class="panel-body">
+          <div class="chart-wrap"><canvas id="myChart"></canvas></div>
+        </div>
+      </div>
+
+      <div class="panel">
+        <div class="panel-head">Numeric column statistics</div>
+        <div class="panel-body" style="padding:0; overflow-y:auto; max-height:280px;">
+          <table class="stats-table">
+            <thead><tr>
+              <th>Column</th><th>Min</th><th>Max</th><th>Mean</th><th>Nulls</th>
+            </tr></thead>
+            <tbody id="statsBody"></tbody>
+          </table>
+        </div>
+      </div>
+    </div>
+
+    <!-- DATA TABLE -->
+    <div class="panel">
+      <div class="table-controls">
+        <input type="text" id="searchInput" placeholder="Search rows…" oninput="filterTable()">
+        <span class="row-count" id="rowCount"></span>
+      </div>
+      <div class="table-scroll">
+        <table id="dataTable">
+          <thead id="tableHead"></thead>
+          <tbody id="tableBody"></tbody>
+        </table>
+      </div>
+    </div>
+
+  </div><!-- /dashboard -->
+</main>
+
+<script src="script.js"></script>
+</body>
+</html>
